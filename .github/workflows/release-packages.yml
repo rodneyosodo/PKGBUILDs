@@ -58,6 +58,8 @@ jobs:
     concurrency: aur-${{ matrix.pkg }}
     strategy:
       fail-fast: false
+      # Keep the AUR's SSH endpoint from seeing every package clone and push at once.
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.packages) }}
     env:

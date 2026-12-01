@@ -21,11 +21,19 @@ export GIT_SSH_COMMAND="ssh -F /dev/null -i $sshdir/key -o IdentitiesOnly=yes -o
 
 aur=$(mktemp -d)
 remote="ssh://aur@aur.archlinux.org/$pkgname.git"
-if ! git clone "$remote" "$aur" 2>/dev/null; then
-  # The AUR creates a new package's repository on the first push.
-  git init -q "$aur"
-  git -C "$aur" remote add origin "$remote"
-fi
+# Cloning a package that does not exist yet succeeds with an empty repository, so this only retries transient
+# failures. Never initialize the repository here: if the remote already has commits, a root commit cannot be pushed.
+for attempt in 1 2 3; do
+  if git clone "$remote" "$aur"; then
+    break
+  fi
+  rm -rf "$aur"
+  if [ "$attempt" -eq 3 ]; then
+    echo "could not clone $remote" >&2
+    exit 1
+  fi
+  sleep $((attempt * 5))
+done
 # Mirror the package exactly, so files that are no longer part of it (or that an earlier maintainer of a reused
 # package name left behind) are removed from the AUR. A brand-new repository has no commit to remove.
 if git -C "$aur" rev-parse --verify HEAD >/dev/null 2>&1; then
