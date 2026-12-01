@@ -1,4 +1,4 @@
-pkgbase = artcraft-filmcraft-bin
+pkgbase = artcraft-filmcraft-prebuilt-bin
 	pkgdesc = Video editor: edit video, color and sound (prebuilt binary)
 	pkgver = 0.21.0
 	pkgrel = 1
@@ -29,4 +29,4 @@ pkgbase = artcraft-filmcraft-bin
 	source_aarch64 = filmcraft-0.21.0-linux-aarch64.tar.gz::https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-aarch64.tar.gz
 	sha256sums_aarch64 = 4ecac95cf69162bcf1d6e1b4742ff971754255a2b4ead7754eac2228df20da7e
 
-pkgname = artcraft-filmcraft-bin
+pkgname = artcraft-filmcraft-prebuilt-bin

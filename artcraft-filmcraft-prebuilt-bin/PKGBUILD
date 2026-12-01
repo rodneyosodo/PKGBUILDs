@@ -1,9 +1,10 @@
 # Maintainer: Rodney Osodo <socials@rodneyosodo.com>
 #
 # Installs the upstream prebuilt Linux release. The app's own AUR name is already taken, so this package is
-# namespaced under artcraft- and conflicts with the other providers.
+# namespaced under artcraft- and conflicts with the other providers. `artcraft-filmcraft-bin` is a deleted AUR
+# package, so this uses a name that has never existed.
 
-pkgname=artcraft-filmcraft-bin
+pkgname=artcraft-filmcraft-prebuilt-bin
 _pkgname=filmcraft
 pkgver=0.21.0
 pkgrel=1

@@ -24,7 +24,7 @@ These install the official prebuilt Linux releases from the [ArtCraft apps](http
 | --------------------------------------------------------------------------------------------- | -------------- |
 | [artcraft-photocraft-bin](https://aur.archlinux.org/packages/artcraft-photocraft-bin)         | PhotoCraft     |
 | [artcraft-vectorcraft-bin](https://aur.archlinux.org/packages/artcraft-vectorcraft-bin)       | VectorCraft    |
-| [artcraft-filmcraft-bin](https://aur.archlinux.org/packages/artcraft-filmcraft-bin)           | FilmCraft      |
+| [artcraft-filmcraft-prebuilt-bin](https://aur.archlinux.org/packages/artcraft-filmcraft-prebuilt-bin) | FilmCraft |
 | [artcraft-lightcraft-bin](https://aur.archlinux.org/packages/artcraft-lightcraft-bin)         | LightCraft     |
 | [artcraft-pdfcraft-bin](https://aur.archlinux.org/packages/artcraft-pdfcraft-bin)             | PdfCraft       |
 | [artcraft-effectcraft-bin](https://aur.archlinux.org/packages/artcraft-effectcraft-bin)       | EffectCraft    |

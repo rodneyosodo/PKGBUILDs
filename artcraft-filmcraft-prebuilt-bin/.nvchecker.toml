@@ -1,4 +1,4 @@
-[artcraft-filmcraft-bin]
+[artcraft-filmcraft-prebuilt-bin]
 source = "github"
 github = "storytold/filmcraft"
 prefix = "v"
