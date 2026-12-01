@@ -2,7 +2,7 @@
 
 This repository contains Arch Linux packages I maintain in the [AUR](https://aur.archlinux.org/packages?SeB=m&K=rodneyosodo)
 
-Built with `makepkg`, published by GitHub Actions, each package keeps its own update metadata in a [nvchecker](https://github.com/lilydjwg/nvchecker/) config.
+Built with `makepkg` and published by GitHub Actions; each package keeps its own update metadata in a [nvchecker](https://github.com/lilydjwg/nvchecker/) config.
 
 ## Packages
 
@@ -16,10 +16,33 @@ Built with `makepkg`, published by GitHub Actions, each package keeps its own up
 | [clacks](https://aur.archlinux.org/packages/clacks)                             | `yay -S clacks` (builds from source)                             |
 | [clacks-bin](https://aur.archlinux.org/packages/clacks-bin)                     | `yay -S clacks-bin` (prebuilt release binary)                    |
 
+### ArtCraft apps
+
+These install the official prebuilt Linux releases from the [ArtCraft apps](https://getartcraft.com/apps). The unprefixed app names are already AUR packages maintained by other people, so these are namespaced under `artcraft-` and conflict with the other providers of the same app. The upstream packages remain the canonical ones.
+
+| Package                                                                                       | App            |
+| --------------------------------------------------------------------------------------------- | -------------- |
+| [artcraft-photocraft-bin](https://aur.archlinux.org/packages/artcraft-photocraft-bin)         | PhotoCraft     |
+| [artcraft-vectorcraft-bin](https://aur.archlinux.org/packages/artcraft-vectorcraft-bin)       | VectorCraft    |
+| [artcraft-filmcraft-bin](https://aur.archlinux.org/packages/artcraft-filmcraft-bin)           | FilmCraft      |
+| [artcraft-lightcraft-bin](https://aur.archlinux.org/packages/artcraft-lightcraft-bin)         | LightCraft     |
+| [artcraft-pdfcraft-bin](https://aur.archlinux.org/packages/artcraft-pdfcraft-bin)             | PdfCraft       |
+| [artcraft-effectcraft-bin](https://aur.archlinux.org/packages/artcraft-effectcraft-bin)       | EffectCraft    |
+| [artcraft-anicraft-bin](https://aur.archlinux.org/packages/artcraft-anicraft-bin)             | AniCraft       |
+| [artcraft-designcraft-bin](https://aur.archlinux.org/packages/artcraft-designcraft-bin)       | DesignCraft    |
+| [artcraft-figcraft-bin](https://aur.archlinux.org/packages/artcraft-figcraft-bin)             | FigCraft       |
+| [artcraft-texturecraft-bin](https://aur.archlinux.org/packages/artcraft-texturecraft-bin)     | TextureCraft   |
+| [artcraft-materialcraft-bin](https://aur.archlinux.org/packages/artcraft-materialcraft-bin)   | MaterialCraft  |
+| [artcraft-soundcraft-bin](https://aur.archlinux.org/packages/artcraft-soundcraft-bin)         | SoundCraft     |
+| [artcraft-wordcraft-bin](https://aur.archlinux.org/packages/artcraft-wordcraft-bin)           | WordCraft      |
+| [artcraft-deckcraft-bin](https://aur.archlinux.org/packages/artcraft-deckcraft-bin)           | DeckCraft      |
+| [artcraft-cadcraft-bin](https://aur.archlinux.org/packages/artcraft-cadcraft-bin)             | CADCraft       |
+| [artcraft-gridcraft-bin](https://aur.archlinux.org/packages/artcraft-gridcraft-bin)           | GridCraft      |
+| [artcraft-craft-anything-bin](https://aur.archlinux.org/packages/artcraft-craft-anything-bin) | Craft Anything |
+
 ## CI
 
-Workflows in [.github/workflows](.github/workflows) lint each PKGBUILD, check `.SRCINFO` is up to date, and publish
-to the AUR when a package changes on `main`.
+Workflows in [.github/workflows](.github/workflows) lint each PKGBUILD, check `.SRCINFO` is up to date, and publish to the AUR when a package changes on `main`.
 
 - [ladybird.yml](.github/workflows/ladybird.yml): `ladybird-nightly-git` is published as is. Ladybird is also built nightly, attached to a [GitHub Release](../../releases), and `ladybird-nightly-bin` is updated to install it.
 - [release-packages.yml](.github/workflows/release-packages.yml): every three hours, packages whose `.nvchecker.toml` names a GitHub repository are checked for a new release. A new one updates `pkgver` and the checksums, is committed to `main` and is published. The discover job reads the package directories, so a release package is added by adding its directory and config, not by editing a matrix.

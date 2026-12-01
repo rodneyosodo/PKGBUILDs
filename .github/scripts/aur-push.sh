@@ -20,10 +20,17 @@ echo 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6Nc
 export GIT_SSH_COMMAND="ssh -F /dev/null -i $sshdir/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$sshdir/known_hosts -o StrictHostKeyChecking=yes"
 
 aur=$(mktemp -d)
-git clone "ssh://aur@aur.archlinux.org/$pkgname.git" "$aur"
+remote="ssh://aur@aur.archlinux.org/$pkgname.git"
+if ! git clone "$remote" "$aur" 2>/dev/null; then
+  # The AUR creates a new package's repository on the first push.
+  git init -q "$aur"
+  git -C "$aur" remote add origin "$remote"
+fi
 # Mirror the package exactly, so files that are no longer part of it (or that an earlier maintainer of a reused
-# package name left behind) are removed from the AUR.
-git -C "$aur" rm -rq --ignore-unmatch .
+# package name left behind) are removed from the AUR. A brand-new repository has no commit to remove.
+if git -C "$aur" rev-parse --verify HEAD >/dev/null 2>&1; then
+  git -C "$aur" rm -rq --ignore-unmatch .
+fi
 find "$pkgdir" -maxdepth 1 -type f ! -name '*.pkg.tar.*' -exec cp -t "$aur/" {} +
 cd "$aur"
 git config user.name "${GIT_AUTHOR_NAME:-github-actions}"

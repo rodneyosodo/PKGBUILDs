@@ -1,0 +1,5 @@
+[artcraft-filmcraft-bin]
+source = "github"
+github = "storytold/filmcraft"
+prefix = "v"
+use_latest_release = true
