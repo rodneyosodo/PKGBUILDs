@@ -1,4 +1,4 @@
-# makepkg output and downloaded sources (the aurpublish pre-commit hook runs makepkg --verifysource)
+# makepkg output and downloaded sources (`make verify` runs makepkg --verifysource)
 */src/
 */pkg/
 */out/

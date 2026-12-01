@@ -1,18 +1,29 @@
 #!/usr/bin/env bash
 # Updates a package to the latest GitHub release of its upstream: pkgver, pkgrel=1, checksums and .SRCINFO.
-# Runs as root in an Arch Linux container with pacman-contrib and jq installed. Prints the new version when it updated
-# the package, and nothing when the package is already current.
+# The upstream comes from the package's .nvchecker.toml. Runs as root in an Arch Linux container with pacman-contrib
+# and jq installed. Prints the new version when it updated the package, and nothing when the package is already current.
 #
-#   update-from-release.sh <pkgdir> <owner/repo>
+#   update-from-release.sh <pkgdir>
 set -euo pipefail
 
 pkgdir=$1
-repo=$2
+conf=$pkgdir/.nvchecker.toml
+
+if [ ! -f "$conf" ]; then
+  echo "::error::$pkgdir has no .nvchecker.toml" >&2
+  exit 1
+fi
+repo=$(sed -n 's/^github[[:space:]]*=[[:space:]]*"\([^"]*\)"/\1/p' "$conf")
+prefix=$(sed -n 's/^prefix[[:space:]]*=[[:space:]]*"\([^"]*\)"/\1/p' "$conf")
+if [ -z "$repo" ]; then
+  echo "::error::$conf does not declare a github repository" >&2
+  exit 1
+fi
 
 auth=()
 [ -n "${GH_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GH_TOKEN")
 latest=$(curl -fsS "${auth[@]}" "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name)
-latest=${latest#v}
+latest=${latest#"$prefix"}
 # The tag ends up in the PKGBUILD and a commit message, so accept only a plain version.
 if [[ ! $latest =~ ^[0-9]+(\.[0-9A-Za-z]+)+$ ]]; then
   echo "::error::Unexpected release tag in $repo: $latest" >&2

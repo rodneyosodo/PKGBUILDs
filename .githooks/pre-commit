@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Check the packages with staged changes the way `make check` and CI do.
+# Enable with: make hooks
+set -uo pipefail
+
+pkgs=()
+while IFS= read -r dir; do
+  [ -f "$dir/PKGBUILD" ] && pkgs+=("$dir")
+done < <(git diff --cached --name-only --diff-filter=ACMR | cut -d/ -f1 | sort -u)
+
+[ ${#pkgs[@]} -eq 0 ] && exit 0
+
+status=0
+for pkg in "${pkgs[@]}"; do
+  echo "==> $pkg"
+
+  tmp=$(mktemp)
+  if ! (cd "$pkg" && makepkg --printsrcinfo) >"$tmp"; then
+    echo "error: could not generate $pkg/.SRCINFO" >&2
+    rm -f "$tmp"
+    status=1
+    continue
+  fi
+  if ! diff -u "$pkg/.SRCINFO" "$tmp"; then
+    echo "error: $pkg/.SRCINFO is out of date; run 'make srcinfo'" >&2
+    status=1
+  fi
+  rm -f "$tmp"
+
+  # Lint as a warning here; CI has the final say.
+  bash .github/scripts/namcap.sh "$pkg/PKGBUILD" || echo "warning: namcap reported issues in $pkg" >&2
+done
+
+exit "$status"

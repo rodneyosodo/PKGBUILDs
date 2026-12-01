@@ -1,27 +1,19 @@
 name: release-packages
 
-# Packages that follow upstream's GitHub releases. Every three hours each one is checked against the latest release;
-# a new release updates pkgver and the checksums, is committed to main and published to the AUR. Changing a package
-# on main publishes it too.
+# Packages that follow upstream's GitHub releases. Each one declares its upstream in its own .nvchecker.toml, which
+# the discover job reads. Every three hours each package is checked against the latest release; a new release updates
+# pkgver and the checksums, is committed to main and published to the AUR. Changing a package on main publishes it too.
 
 on:
   push:
     branches: [main]
     paths:
-      - yogurt-appimage/**
-      - dusk-menu/**
-      - dusk-menu-bin/**
-      - clacks/**
-      - clacks-bin/**
+      - '*/**'
       - .github/scripts/**
       - .github/workflows/release-packages.yml
   pull_request:
     paths:
-      - yogurt-appimage/**
-      - dusk-menu/**
-      - dusk-menu-bin/**
-      - clacks/**
-      - clacks-bin/**
+      - '*/**'
       - .github/scripts/**
       - .github/workflows/release-packages.yml
   schedule:
@@ -32,8 +24,33 @@ permissions:
   contents: read
 
 jobs:
+  discover:
+    name: Find packages that follow a GitHub release
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.packages.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Like alerque/aur, every package keeps its upstream in its own .nvchecker.toml, so adding a release package only
+      # means adding its directory; there is no matrix to keep in sync.
+      - id: packages
+        run: |
+          packages=$(
+            for conf in */.nvchecker.toml; do
+              grep -q '^source *= *"github"' "$conf" || continue
+              printf '{"pkg":"%s"}\n' "${conf%/.nvchecker.toml}"
+            done | jq -s -c .
+          )
+          if [ "$packages" = '[]' ]; then
+            echo "::error::No package declares a github source in its .nvchecker.toml"
+            exit 1
+          fi
+          echo "packages=$packages" >>"$GITHUB_OUTPUT"
+
   package:
     name: ${{ matrix.pkg }}
+    needs: discover
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     permissions:
@@ -42,17 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - pkg: yogurt-appimage
-            upstream: FrigadeHQ/yogurt
-          - pkg: dusk-menu
-            upstream: rodneyosodo/dusk
-          - pkg: dusk-menu-bin
-            upstream: rodneyosodo/dusk
-          - pkg: clacks
-            upstream: rodneyosodo/clacks
-          - pkg: clacks-bin
-            upstream: rodneyosodo/clacks
+        include: ${{ fromJSON(needs.discover.outputs.packages) }}
     env:
       PKG: ${{ matrix.pkg }}
       ON_MAIN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
@@ -73,15 +80,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(bash .github/scripts/update-from-release.sh "$PKG" "${{ matrix.upstream }}")
+          version=$(bash .github/scripts/update-from-release.sh "$PKG")
           if [ -z "$version" ]; then
             exit 0
           fi
+          repo=$(sed -n 's/^github[[:space:]]*=[[:space:]]*"\([^"]*\)"/\1/p' "$PKG/.nvchecker.toml")
+          prefix=$(sed -n 's/^prefix[[:space:]]*=[[:space:]]*"\([^"]*\)"/\1/p' "$PKG/.nvchecker.toml")
           git diff --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$PKG/PKGBUILD" "$PKG/.SRCINFO"
-          git commit -m "upgpkg: $PKG $version-1" -m "https://github.com/${{ matrix.upstream }}/releases/tag/v$version"
+          git commit -m "upgpkg: $PKG $version-1" -m "https://github.com/$repo/releases/tag/${prefix}${version}"
           # The other packages may push at the same time.
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin HEAD:main && break
