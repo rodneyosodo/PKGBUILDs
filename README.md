@@ -40,6 +40,20 @@ These install the official prebuilt Linux releases from the [ArtCraft apps](http
 | [artcraft-gridcraft-bin](https://aur.archlinux.org/packages/artcraft-gridcraft-bin)           | GridCraft      |
 | [artcraft-craft-anything-bin](https://aur.archlinux.org/packages/artcraft-craft-anything-bin) | Craft Anything |
 
+### Absmach
+
+These are namespaced under `absmach-`; the `synth` AUR name is already an unrelated data generator.
+`absmach-synth-bin` and `absmach-propeller-bin` install the official prebuilt releases, while the other packages build
+from source.
+
+| Package                                                                           | Upstream  |
+| --------------------------------------------------------------------------------- | --------- |
+| [absmach-synth-bin](https://aur.archlinux.org/packages/absmach-synth-bin)         | Synth     |
+| [absmach-fluxmq](https://aur.archlinux.org/packages/absmach-fluxmq)               | FluxMQ    |
+| [absmach-atom](https://aur.archlinux.org/packages/absmach-atom)                   | Atom      |
+| [absmach-propeller-bin](https://aur.archlinux.org/packages/absmach-propeller-bin) | Propeller |
+| [absmach-mproxy](https://aur.archlinux.org/packages/absmach-mproxy)               | mProxy    |
+
 ## CI
 
 Workflows in [.github/workflows](.github/workflows) lint each PKGBUILD, check `.SRCINFO` is up to date, and publish to the AUR when a package changes on `main`.

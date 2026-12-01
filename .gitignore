@@ -7,3 +7,8 @@ ladybird-nightly-git/ladybird/
 *.AppImage
 */LICENSE-*
 */*.tar.gz
+# raw (non-tarball) release binaries downloaded by `make verify`
+absmach-synth-bin/synth-*-linux-amd64
+absmach-synth-bin/synth-*-linux-arm64
+absmach-propeller-bin/propeller-*-amd64
+absmach-propeller-bin/propeller-*-arm64
