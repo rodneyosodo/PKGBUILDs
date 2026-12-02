@@ -12,3 +12,5 @@ absmach-synth-bin/synth-*-linux-amd64
 absmach-synth-bin/synth-*-linux-arm64
 absmach-propeller-bin/propeller-*-amd64
 absmach-propeller-bin/propeller-*-arm64
+absmach-coap-cli-bin/coap-cli-*-linux-amd64
+absmach-coap-cli-bin/coap-cli-*-linux-arm64

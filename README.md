@@ -43,8 +43,8 @@ These install the official prebuilt Linux releases from the [ArtCraft apps](http
 ### Absmach
 
 These are namespaced under `absmach-`; the `synth` AUR name is already an unrelated data generator.
-`absmach-synth-bin` and `absmach-propeller-bin` install the official prebuilt releases, while the other packages build
-from source.
+`absmach-synth-bin`, `absmach-propeller-bin`, and `absmach-coap-cli-bin` install the official prebuilt releases,
+while `absmach-fluxmq` and `absmach-atom` build from source.
 
 | Package                                                                           | Upstream  |
 | --------------------------------------------------------------------------------- | --------- |
@@ -52,7 +52,7 @@ from source.
 | [absmach-fluxmq](https://aur.archlinux.org/packages/absmach-fluxmq)               | FluxMQ    |
 | [absmach-atom](https://aur.archlinux.org/packages/absmach-atom)                   | Atom      |
 | [absmach-propeller-bin](https://aur.archlinux.org/packages/absmach-propeller-bin) | Propeller |
-| [absmach-mproxy](https://aur.archlinux.org/packages/absmach-mproxy)               | mProxy    |
+| [absmach-coap-cli-bin](https://aur.archlinux.org/packages/absmach-coap-cli-bin)   | CoAP CLI  |
 
 ## CI
 
