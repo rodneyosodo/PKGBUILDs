@@ -16,6 +16,7 @@ Built with `makepkg` and published by GitHub Actions; each package keeps its own
 | [dusk-menu-bin](https://aur.archlinux.org/packages/dusk-menu-bin)                       | `yay -S dusk-menu-bin` (prebuilt release binary)                          |
 | [clacks](https://aur.archlinux.org/packages/clacks)                                     | `yay -S clacks` (builds from source)                                      |
 | [clacks-bin](https://aur.archlinux.org/packages/clacks-bin)                             | `yay -S clacks-bin` (prebuilt release binary)                             |
+| [fix-storage](https://aur.archlinux.org/packages/fix-storage)                           | `yay -S fix-storage` (builds from source)                                 |
 
 ### ArtCraft apps
 
