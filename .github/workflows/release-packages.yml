@@ -52,7 +52,7 @@ jobs:
     name: ${{ matrix.pkg }}
     needs: discover
     runs-on: ubuntu-latest
-    container: archlinux:base-devel
+    container: mirror.gcr.io/library/archlinux:base-devel
     permissions:
       contents: write
     concurrency: aur-${{ matrix.pkg }}

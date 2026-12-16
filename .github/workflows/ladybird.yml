@@ -32,7 +32,7 @@ jobs:
   check:
     name: Lint ${{ matrix.pkg }}
     runs-on: ubuntu-latest
-    container: archlinux:base-devel
+    container: mirror.gcr.io/library/archlinux:base-devel
     strategy:
       matrix:
         pkg: [ladybird-nightly-git, ladybird-nightly-bin]
@@ -79,7 +79,7 @@ jobs:
 
       - name: Build in an Arch Linux container
         run: |
-          docker run --rm -v "$PWD:/repo" -w /repo archlinux:base-devel \
+          docker run --rm -v "$PWD:/repo" -w /repo mirror.gcr.io/library/archlinux:base-devel \
             bash .github/scripts/makepkg.sh build ladybird-nightly-git
 
       - name: Name the package for the release
@@ -133,7 +133,7 @@ jobs:
     name: Publish ladybird-nightly-bin to the AUR
     needs: [build, release]
     runs-on: ubuntu-latest
-    container: archlinux:base-devel
+    container: mirror.gcr.io/library/archlinux:base-devel
     concurrency: aur-ladybird-nightly-bin
     env:
       PKGVER: ${{ needs.build.outputs.pkgver }}
